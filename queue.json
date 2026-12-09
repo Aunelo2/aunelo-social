@@ -29,13 +29,14 @@
     "date": "2026-12-09",
     "type": "reel",
     "caption": "Nachfragen ist unangenehm? Ist eine Rechnung fällig, bereitet Aunelo eine freundliche Erinnerung vor. Du klickst nur noch auf Senden.\n\nAb wann fragst du bei offenen Rechnungen nach?\n\n7 Tage kostenlos testen, ohne Zahlungsdaten. Link in der Bio.\n\n#handwerk #handwerker #handwerksbetrieb #selbstständig #büroarbeit #aunelo",
-    "status": "geplant",
-    "media_id": null,
+    "status": "gepostet",
+    "media_id": "17887784295528704",
     "file_instagram": "reels/instagram/06_Erinnerung.mp4",
     "file_tiktok": "reels/tiktok/06_Erinnerung.mp4",
     "thumb_offset_ms": 2000,
     "caption_tiktok": "Nachfragen ist unangenehm? Ist eine Rechnung fällig, bereitet Aunelo eine freundliche Erinnerung vor. Du klickst nur noch auf Senden.\n\nAb wann fragst du bei offenen Rechnungen nach?\n\n7 Tage kostenlos testen, Link im Profil.\n\n#handwerk #handwerker #selbstständig #büroarbeit #aunelo",
-    "tiktok_status": "geplant"
+    "tiktok_status": "fehler",
+    "tiktok_fehler": "TikTok: Berechtigung zum Video-Veröffentlichen fehlt (Scope nicht autorisiert), 2 Versuche."
   },
   {
     "date": "2026-12-10",
