@@ -121,13 +121,15 @@
     "date": "2026-12-16",
     "type": "reel",
     "caption": "Jedes Angebot neu rechnen kostet Zeit.\n\nIn Aunelo legst du deine Preise einmal an, jedes Angebot rechnet damit. Vorlagen für dein Gewerk sind schon dabei.\n\n7 Tage kostenlos testen, ohne Zahlungsdaten. Link in der Bio.\n\n#handwerk #handwerker #handwerksbetrieb #selbstständig #büroarbeit #aunelo",
-    "status": "geplant",
+    "status": "fehler",
     "media_id": null,
     "file_instagram": "reels/instagram/07_Preisliste.mp4",
     "file_tiktok": "reels/tiktok/07_Preisliste.mp4",
     "thumb_offset_ms": 2000,
     "caption_tiktok": "Jedes Angebot neu rechnen kostet Zeit.\n\nIn Aunelo legst du deine Preise einmal an, jedes Angebot rechnet damit. Vorlagen für dein Gewerk sind schon dabei.\n\n7 Tage kostenlos testen, Link im Profil.\n\n#handwerk #handwerker #selbstständig #büroarbeit #aunelo",
-    "tiktok_status": "geplant"
+    "tiktok_status": "manuell",
+    "fehler": "Instagram: Konto in Windsor inaktiv (Passwort geändert, Sitzung beendet). 2 Versuche. Instagram in Windsor neu verbinden.",
+    "tiktok_fehler": "Nicht versucht: TikTok lehnte am 10.12. die Domain raw.githubusercontent.com ab. Datei-Link und Text an Mads geschickt."
   },
   {
     "date": "2026-12-17",
