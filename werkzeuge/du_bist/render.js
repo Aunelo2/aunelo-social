@@ -52,9 +52,9 @@ async function buildBg(slug, clips, out) {
   for (const v of videos) {
     if (only.length && !only.includes(v.slug)) continue;
     const clips = {};
-    for (const k of ['A', 'B', 'C']) { const c = path.join(DIR, 'clips', `${v.slug}_${k}.mp4`); if (fs.existsSync(c)) clips[k] = c; }
+    for (const k of ['A', 'B', 'C']) { const c = path.join(DIR, 'clips', `${(v.clipsFrom && v.clipsFrom[k]) || v.slug}_${k}.mp4`); if (fs.existsSync(c)) clips[k] = c; }
     const has = { A: !!clips.A, B: !!clips.B, C: !!clips.C };
-    await page.evaluate(([v, h, d]) => window.setup(v, h, d), [v, has, DESC[v.slug]]);
+    await page.evaluate(([v, h, d]) => window.setup(v, h, d), [v, has, { ...DESC.handwerker, A: 'Einstieg ' + v.hook.big.replace('?', '') + ' bei der Arbeit (Hände, Werkzeug)', ...(DESC[v.slug] || {}) }]);
     if (mode === 'stills') {
       for (const t of STILLS) { await page.evaluate(t => window.setT(t), t); await page.screenshot({ path: path.join(DIR, 'out', `still_${v.slug}_${t}.jpg`), type: 'jpeg', quality: 85 }); }
       continue;

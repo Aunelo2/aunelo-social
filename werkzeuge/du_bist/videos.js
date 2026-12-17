@@ -25,7 +25,7 @@ module.exports = [
     relief: { head: 'Aunelo WEG sortiert vor.',
       items: [['WEG und Einheit zugeordnet', 'automatisch aus der Meldung'], ['Handwerker vorgeschlagen', 'aus Ihrer eigenen Liste'], ['Eigentümer-Info vorbereitet', 'bereit zum Verschicken'], ['Einladung vorbereitet', 'mit Frist nach § 24 WEG']],
       btn: 'Auftrag senden', done: 'Auftrag gesendet' },
-    payoff: { l1: 'Meldung rein. Auftrag raus.', l2: 'Und wieder Zeit für die Verwaltung.' },
+    payoff: { l1: 'Meldung rein.<br>Auftrag raus.', l2: 'Und wieder Zeit für die Verwaltung.' },
     end: { line1: 'Software für', line2: 'WEG-Verwaltungen.', cta: 'Angebot anfragen', small: 'ab 199 € netto im Monat', url: 'aunelo.de/weg' },
     prompts: {
       A: "Exterior of a well-kept German multi-family apartment building from the 1960s with balconies and a front garden, soft morning light, slow upward camera tilt, realistic documentary style, no people, no text, no logos.",
@@ -66,3 +66,23 @@ module.exports = [
     },
   },
 ];
+
+// Fassungen je Gewerk: gleicher Ablauf wie "handwerker", eigener Einstiegs-Clip A, Clips B und C werden geteilt.
+const base = module.exports.find(v => v.slug === 'handwerker');
+const SUB = 'Dann kennst du diesen Feierabend.';
+const GEWERKE = [
+  { slug: 'maler', big: 'Maler?', A: null },
+  { slug: 'elektriker', big: 'Elektriker?', A: "Close-up of an electrician's hands connecting wires in an open electrical distribution panel with circuit breakers, using a screwdriver, warm work light, shallow depth of field, slow push-in, realistic documentary style, no faces, no readable text, no logos." },
+  { slug: 'installateur', big: 'Installateur?', A: "Close-up of a plumber's hands tightening a copper pipe fitting under a bathroom sink with a wrench, warm work light, shallow depth of field, slow handheld push-in, realistic documentary style, no faces, no text, no logos." },
+  { slug: 'dachdecker', big: 'Dachdecker?', A: "Close-up of a roofer's hands placing a red clay roof tile on a pitched roof, golden hour sunlight, blurred rooftops and blue sky in the background, slow handheld push-in, realistic documentary style, no faces, no text, no logos." },
+  { slug: 'tischler', big: 'Tischler?', sub: 'Oder Schreiner? Dann kennst du das.', A: "Close-up of a carpenter's hands sanding a wooden board in a workshop, sawdust floating in warm sunlight, shallow depth of field, slow push-in, realistic documentary style, no faces, no text, no logos." },
+  { slug: 'fliesenleger', big: 'Fliesenleger?', A: "Close-up of a tiler's hands pressing a large grey ceramic tile onto tile adhesive on a bathroom wall and tapping it with a rubber mallet, warm light, shallow depth of field, slow push-in, realistic documentary style, no faces, no text, no logos." },
+];
+for (const g of GEWERKE) {
+  module.exports.push({
+    ...base, slug: g.slug,
+    hook: { small: 'Du bist', big: g.big, sub: g.sub || SUB },
+    prompts: { ...base.prompts, A: g.A || base.prompts.A },
+    clipsFrom: { A: g.A ? g.slug : 'handwerker', B: 'handwerker', C: 'handwerker' },
+  });
+}
