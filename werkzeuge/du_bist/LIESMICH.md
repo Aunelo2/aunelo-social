@@ -1,9 +1,9 @@
-# "Du bist ...?"-Videos (4:5, 1080x1350, je 18,6 s)
+# "Du bist ...?"-Videos (Fassung 2: 4:5, 1080x1350, je 21,4 s)
 
 Vier Videos, eins je Tool: handwerker (Handwerk), hausverwalter (WEG), vermieter (Mängel), friseur (Termine).
-Texte und Higgsfield-Prompts stehen in videos.js.
+Ablauf: Hook-Frage (Clip A) -> Probleme stapeln sich als Karten (Clip B) -> Aunelo übernimmt dieselben Karten und hakt sie ab -> Auflösung (Clip C) -> Schluss.
+Texte und Higgsfield-Prompts: videos.js.
 
-Clips einsetzen: Higgsfield-Clips als clips/<slug>_<A|B|C>.mp4 ablegen (z. B. clips/handwerker_A.mp4, 9:16 oder 4:5).
-Rendern: node render.js full [slug ...]  -> out/Du_bist_<slug>.mp4
-Fehlt ein Clip, wird an seiner Stelle ein Platzhalter gezeigt.
-Nur nach Freigabe durch Mads posten. Nicht in queue.json.
+Clips: clips/<slug>_A.mp4 (5 s), _B.mp4 (7 s, kürzere werden verlangsamt), _C.mp4 (5 s), 9:16 oder 4:5.
+Rendern: node render.js full [slug ...] -> out/Du_bist_<slug>.mp4 (Prüfbilder: node render.js stills).
+Fehlt ein Clip, erscheint ein Platzhalter. Nur nach Freigabe durch Mads posten, nicht in queue.json.
