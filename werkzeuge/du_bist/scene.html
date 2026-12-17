@@ -9,8 +9,8 @@
 @font-face{font-family:Inter;font-weight:800;src:url(fonts/inter-latin-800-normal.woff2)}
 :root{--petrol:#0F3D3E;--orange:#F4A947;--cream:#F6F2EA}
 *{box-sizing:border-box;margin:0;padding:0}
-html,body{width:1080px;height:1350px;overflow:hidden;background:transparent}
-#stage{position:relative;width:1080px;height:1350px;overflow:hidden;font-family:Inter,sans-serif}
+html,body{width:var(--W);height:var(--H);overflow:hidden;background:transparent}
+#stage{position:relative;width:var(--W);height:var(--H);overflow:hidden;font-family:Inter,sans-serif}
 .abs{position:absolute}
 .layer{position:absolute;inset:0}
 .small{font:700 54px/1 Inter;color:#fff}
@@ -23,7 +23,7 @@ html,body{width:1080px;height:1350px;overflow:hidden;background:transparent}
 .l1{font:700 78px/1.08 Fraunces;color:#fff;letter-spacing:-1.5px}
 .l2{font:700 50px/1.2 Inter;color:var(--orange)}
 .tag{display:inline-flex;align-items:center;gap:14px;font:700 28px Inter;color:#fff;background:rgba(15,61,62,.8);padding:12px 20px 12px 14px;border-radius:40px}
-.card{position:absolute;left:70px;width:940px;height:128px;background:#fff;border-radius:26px;box-shadow:0 24px 50px rgba(0,0,0,.28);display:flex;align-items:center;padding:0 30px;gap:26px;transform-origin:center}
+.card{position:absolute;left:var(--cardX);width:var(--cardW);height:128px;background:#fff;border-radius:26px;box-shadow:0 24px 50px rgba(0,0,0,.28);display:flex;align-items:center;padding:0 30px;gap:26px;transform-origin:center}
 .ic{position:relative;width:64px;height:64px;flex:none}
 .ic>div{position:absolute;inset:0;border-radius:50%;display:flex;align-items:center;justify-content:center}
 .ic .warn{background:#FDE7C8}
@@ -34,7 +34,7 @@ html,body{width:1080px;height:1350px;overflow:hidden;background:transparent}
 .rs{font:500 29px/1.25 Inter;color:#6d6a60;margin-top:4px;white-space:nowrap}
 .badge{position:absolute;right:26px;top:26px;font:700 22px Inter;color:#b4621a;background:#FDE7C8;padding:6px 14px;border-radius:20px}
 .head{font:700 80px/1.05 Fraunces;color:var(--petrol);letter-spacing:-1.5px}
-.btn{position:absolute;left:70px;width:940px;height:110px;border-radius:55px;background:var(--orange);display:flex;align-items:center;justify-content:center;font:800 40px Inter;color:#1f2a2a}
+.btn{position:absolute;left:var(--cardX);width:var(--cardW);height:110px;border-radius:55px;background:var(--orange);display:flex;align-items:center;justify-content:center;font:800 40px Inter;color:#1f2a2a}
 .note{font:500 26px Inter;color:#6d6a60;text-align:center}
 .cursor{position:absolute;width:70px;height:70px;border-radius:50%;background:rgba(15,61,62,.25);border:4px solid rgba(15,61,62,.6)}
 .circ{position:absolute;border-radius:50%}
@@ -62,13 +62,19 @@ const lerp=(a,b,p)=>a+(b-a)*p;
 // Zeitplan
 const T={prob:2.8,rel:8.0,pay:14.0,end:17.2,total:21.4};
 const ROT=[-3.5,2.5,-2,3.2], JX=[-18,22,-10,16];
-const PY=i=>370+i*175;            // Position Problem-Stapel
-const RY=(i,h)=>(h?380:330)+i*150;  // Position Liste in Aunelo
+let LO={};
+const PY=i=>LO.py0+i*LO.pyS;
+const RY=(i,h)=>((LO.land||LO.tall)?LO.ry0+(LO.tall&&h?50:0):(h?380:330))+i*150;
 let V,$={},hasClip={};
 const el=id=>$[id]||($[id]=document.getElementById(id));
 function fy(id,p,dy=40){const e=el(id);e.style.opacity=clamp(p);e.style.transform=`translateY(${(1-eo(p))*dy}px)`}
-window.setup=function(v,clips,ph){
-  V=v;hasClip=clips;$={};
+window.setup=function(v,clips,ph,W,H){
+  V=v;hasClip=clips;$={};W=W||1080;H=H||1350;const land=W>H;
+  const tall=H/W>1.5;
+  LO=tall?{land:false,tall,W,H,cardX:70,cardW:940,py0:560,pyS:180,ry0:560,col:'left:70px;right:70px;',kickTop:380,headTop:330,punch:'left:70px;right:70px;top:1300px',cream:[540,960],cur0:[900,1900],pet:[1000,1870],petR:2300,end:[420,750,1020,1180,1270],tagTop:250,hookTop:370,payBottom:420}
+    :land?{land,W,H,cardX:900,cardW:930,py0:190,pyS:190,ry0:170,col:'left:90px;width:740px;',kickTop:230,headTop:230,punch:'left:90px;width:740px;top:560px',cream:[1365,540],cur0:[1750,1040],pet:[1800,1000],petR:2400,end:[110,360,560,705,780]}
+         :{land,W,H,cardX:70,cardW:940,py0:370,pyS:175,ry0:330,col:'left:70px;right:70px;',kickTop:190,headTop:170,punch:'left:70px;right:70px;top:1110px',cream:[540,700],cur0:[900,1330],pet:[1000,1300],petR:1900,end:[250,580,850,1010,1100]};
+  const r=document.documentElement.style;r.setProperty('--W',W+'px');r.setProperty('--H',H+'px');r.setProperty('--cardX',LO.cardX+'px');r.setProperty('--cardW',LO.cardW+'px');
   const twoLine=v.relief.head.length>22;
   let h='';
   // Platzhalter (nur wenn Clip fehlt)
@@ -76,35 +82,35 @@ window.setup=function(v,clips,ph){
   h+=`<div class="layer" id="shTop" style="background:linear-gradient(180deg,rgba(8,30,31,.85) 0%,rgba(8,30,31,.5) 50%,rgba(8,30,31,0) 75%)"></div>
   <div class="layer" id="shAll" style="background:rgba(8,30,31,.55)"></div>
   <div class="layer" id="shBot" style="background:linear-gradient(0deg,rgba(8,30,31,.88) 0%,rgba(8,30,31,.5) 40%,rgba(8,30,31,0) 65%)"></div>
-  <div class="abs" style="left:70px;top:70px" id="tg"><div class="tag">${MARK(44)}<span>Aunelo ${v.tool}</span></div></div>
-  <div class="abs" style="left:70px;top:190px;right:60px" id="hk">
+  <div class="abs" style="left:70px;top:${LO.tagTop||70}px" id="tg"><div class="tag">${MARK(44)}<span>Aunelo ${v.tool}</span></div></div>
+  <div class="abs" style="left:70px;top:${LO.hookTop||190}px;right:60px" id="hk">
     <div class="small" id="sm">${v.hook.small}</div>
     <div class="big" style="margin-top:14px" id="bg"><span class="hl"><i id="bar"></i>${v.hook.big}</span></div>
     <div class="sub" style="margin-top:30px" id="sb">${v.hook.sub}</div>
   </div>
-  <div class="abs kicker" style="left:70px;right:70px;top:190px" id="ki">${v.problem.kicker}</div>
+  <div class="abs kicker" style="${LO.col}top:${LO.kickTop}px" id="ki">${v.problem.kicker}</div>
   <div class="layer" id="cream" style="background:var(--cream)">
     <div class="circ" style="width:620px;height:620px;right:-230px;top:-260px;background:#F7DDB3"></div>
     <div class="circ" style="width:420px;height:420px;left:-200px;bottom:-200px;background:#E4E0D6"></div>
   </div>
-  <div class="abs head" style="left:70px;right:70px;top:170px" id="hd">${v.relief.head}</div>`;
+  <div class="abs head" style="${LO.col}top:${LO.headTop}px" id="hd">${v.relief.head}</div>`;
   v.problem.items.forEach((it,i)=>{const r=v.relief.items[i];
     h+=`<div class="card" id="c${i}"><div class="ic"><div class="warn" id="w${i}">${BANG}</div><div class="ok" id="o${i}">${CHECK()}</div></div>
       <div class="txt"><div id="pt${i}"><div class="rt">${it[0]}</div><div class="rs">${it[1]}</div></div><div id="dt${i}"><div class="rt" style="color:#0F3D3E">${r[0]}</div><div class="rs">${r[1]}</div></div></div>
       <div class="badge" id="bd${i}">offen</div></div>`;});
-  h+=`<div class="abs punch" style="left:70px;right:70px;top:1110px" id="pu">${v.problem.punch}</div>
+  h+=`<div class="abs punch" style="${LO.punch}" id="pu">${v.problem.punch}</div>
   <div class="btn" id="bt" style="top:${RY(4,twoLine)+14}px"><span id="btx">${v.relief.btn}</span></div>
-  ${v.relief.note?`<div class="abs note" style="left:70px;right:70px;top:${RY(4,twoLine)+150}px" id="nt">${v.relief.note}</div>`:''}
+  ${v.relief.note?`<div class="abs note" style="left:${LO.cardX}px;width:${LO.cardW}px;top:${RY(4,twoLine)+150}px" id="nt">${v.relief.note}</div>`:''}
   <div class="cursor" id="cu"></div>
-  <div class="abs" style="left:70px;right:70px;bottom:110px" id="po"><div class="l1" id="p1">${v.payoff.l1}</div><div class="l2" style="margin-top:22px" id="p2">${v.payoff.l2}</div></div>
+  <div class="abs" style="left:70px;right:70px;bottom:${LO.payBottom||110}px" id="po"><div class="l1" id="p1">${v.payoff.l1}</div><div class="l2" style="margin-top:22px" id="p2">${v.payoff.l2}</div></div>
   <div class="layer" id="petrol" style="background:var(--petrol)">
     <div class="circ" style="width:760px;height:760px;right:-300px;top:-330px;background:#335040"></div>
     <div class="circ" style="width:520px;height:520px;left:-260px;bottom:-280px;background:#20494A"></div>
-    <div class="abs" style="left:0;right:0;top:250px" id="lg"><div class="logo">${MARK(150)}<div class="word">Aunelo</div></div><div class="toolname" style="margin-top:26px">${v.tool}</div></div>
-    <div class="abs" style="left:60px;right:60px;top:580px" id="el"><div class="e1">${v.end.line1}</div><div class="e2">${v.end.line2}</div></div>
-    <div class="abs" style="left:0;right:0;top:850px;text-align:center" id="ep"><div class="pill" id="pill">${v.end.cta}</div></div>
-    <div class="abs esmall" style="left:60px;right:60px;top:1010px" id="es">${v.end.small}</div>
-    <div class="abs url" style="left:0;right:0;top:1100px" id="eu">${v.end.url}</div>
+    <div class="abs" style="left:0;right:0;top:${LO.end[0]}px" id="lg"><div class="logo">${MARK(150)}<div class="word">Aunelo</div></div><div class="toolname" style="margin-top:26px">${v.tool}</div></div>
+    <div class="abs" style="left:60px;right:60px;top:${LO.end[1]}px" id="el"><div class="e1">${v.end.line1}</div><div class="e2">${v.end.line2}</div></div>
+    <div class="abs" style="left:0;right:0;top:${LO.end[2]}px;text-align:center" id="ep"><div class="pill" id="pill">${v.end.cta}</div></div>
+    <div class="abs esmall" style="left:60px;right:60px;top:${LO.end[3]}px" id="es">${v.end.small}</div>
+    <div class="abs url" style="left:0;right:0;top:${LO.end[4]}px" id="eu">${v.end.url}</div>
   </div>`;
   document.getElementById('stage').innerHTML=h;
   const bg=el('bg');let fs=150;bg.style.fontSize=fs+'px';while(bg.querySelector('.hl').getBoundingClientRect().width>930&&fs>80){fs-=4;bg.style.fontSize=fs+'px'}
@@ -130,7 +136,7 @@ window.setT=function(t){
   // Kicker
   {const pin=P(t,T.prob+.15,.45),pout=P(t,T.rel-.15,.35);const e=el('ki');e.style.opacity=clamp(pin)*(1-pout);e.style.transform=`translateY(${(1-eo(pin))*40-30*pout}px)`;}
   // Cream-Fläche: Kreis wächst (Entlastung), schrumpft zur Auflösung
-  {const g=eio(P(t,T.rel,.75)),s=eio(P(t,T.pay,.6));const r=1800*g*(1-s);const c=el('cream');c.style.opacity=r>1?1:0;c.style.clipPath=`circle(${r}px at 540px ${t<T.pay?700:RY(4,two)+70}px)`;}
+  {const g=eio(P(t,T.rel,.75)),s=eio(P(t,T.pay,.6));const r=1800*g*(1-s);const c=el('cream');c.style.opacity=r>1?1:0;c.style.clipPath=`circle(${r}px at ${LO.cream[0]}px ${t<T.pay?LO.cream[1]:RY(4,two)+70}px)`;}
   // Überschrift Aunelo
   {const pin=P(t,T.rel+.5,.45),pout=P(t,T.pay,.35);const e=el('hd');e.style.opacity=clamp(pin)*(1-pout);e.style.transform=`translateY(${(1-eo(pin))*30}px)`;}
   // Karten
@@ -166,13 +172,13 @@ window.setT=function(t){
     if(t>=tk){b.style.background='#0F3D3E';b.style.color='#fff';el('btx').innerHTML=`${CHECK(40)}<span style="margin-left:14px">${v.relief.done}</span>`}else{b.style.background='';b.style.color='';el('btx').textContent=v.relief.btn}
     if(el('nt')){el('nt').style.opacity=clamp(pin)*(1-pout)}
     const r=b.getBoundingClientRect(),cu=el('cu'),pm=eo(P(t,tc,.6));
-    const x1=540+940*.12,y1=RY(4,two)+14+55;
+    const x1=LO.cardX+LO.cardW*.62,y1=RY(4,two)+14+55;
     cu.style.opacity=t<tc?0:(t>tk+.5?clamp(1-(t-tk-.5)/.3):1);
-    cu.style.left=(lerp(900,x1,pm)-35)+'px';cu.style.top=(lerp(1330,y1,pm)-35)+'px';cu.style.transform=`scale(${t>tk&&t<tk+.18?.85:1})`;}
+    cu.style.left=(lerp(LO.cur0[0],x1,pm)-35)+'px';cu.style.top=(lerp(LO.cur0[1],y1,pm)-35)+'px';cu.style.transform=`scale(${t>tk&&t<tk+.18?.85:1})`;}
   // Auflösung
   {const po=el('po');po.style.opacity=t<T.pay?0:(t<T.end?1:1-P(t,T.end,.3));fy('p1',P(t,T.pay+.45,.45),50);fy('p2',P(t,T.pay+1.0,.45),40);}
   // Schluss: Petrol-Kreis von unten rechts
-  {const g=eio(P(t,T.end,.7));const e=el('petrol');e.style.opacity=g>0?1:0;e.style.clipPath=`circle(${1900*g}px at 1000px 1300px)`;
+  {const g=eio(P(t,T.end,.7));const e=el('petrol');e.style.opacity=g>0?1:0;e.style.clipPath=`circle(${LO.petR*g}px at ${LO.pet[0]}px ${LO.pet[1]}px)`;
    const te=t-T.end;const l=el('lg'),pl=P(te,.35,.5);l.style.opacity=clamp(pl*1.4);l.style.transform=`scale(${.85+.15*eback(pl)})`;
    fy('el',P(te,.7,.45));const pp=P(te,1.15,.45),ep=el('ep');ep.style.opacity=clamp(pp*1.5);ep.style.transform=`scale(${.7+.3*eback(pp)})`;
    fy('es',P(te,1.45,.4),20);fy('eu',P(te,1.6,.4),20);el('pill').style.transform=`scale(${te>2.4?1+.03*Math.sin((te-2.4)*5):1})`;}

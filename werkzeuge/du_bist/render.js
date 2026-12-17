@@ -6,7 +6,9 @@ const { spawn, execFileSync } = require('child_process');
 const fs = require('fs');
 const path = require('path');
 const videos = require('./videos.js');
-const DIR = __dirname, FPS = 30, W = 1080, H = 1350;
+const DIR = __dirname, FPS = 30;
+const F = process.env.FORMAT || '4x5';
+const W = F === '16x9' ? 1920 : 1080, H = F === '16x9' ? 1080 : F === '9x16' ? 1920 : 1350, SUF = F === '4x5' ? '' : '_' + F;
 const T = { prob: 2.8, rel: 8.0, pay: 14.0, end: 17.2, total: 21.4 };
 const mode = process.argv[2] || 'stills';
 const only = process.argv.slice(3);
@@ -54,15 +56,15 @@ async function buildBg(slug, clips, out) {
     const clips = {};
     for (const k of ['A', 'B', 'C']) { const c = path.join(DIR, 'clips', `${(v.clipsFrom && v.clipsFrom[k]) || v.slug}_${k}.mp4`); if (fs.existsSync(c)) clips[k] = c; }
     const has = { A: !!clips.A, B: !!clips.B, C: !!clips.C };
-    await page.evaluate(([v, h, d]) => window.setup(v, h, d), [v, has, { ...DESC.handwerker, A: 'Einstieg ' + v.hook.big.replace('?', '') + ' bei der Arbeit (Hände, Werkzeug)', ...(DESC[v.slug] || {}) }]);
+    await page.evaluate(([v, h, d, W, H]) => window.setup(v, h, d, W, H), [v, has, { ...DESC.handwerker, A: 'Einstieg ' + v.hook.big.replace('?', '') + ' bei der Arbeit (Hände, Werkzeug)', ...(DESC[v.slug] || {}) }, W, H]);
     if (mode === 'stills') {
-      for (const t of STILLS) { await page.evaluate(t => window.setT(t), t); await page.screenshot({ path: path.join(DIR, 'out', `still_${v.slug}_${t}.jpg`), type: 'jpeg', quality: 85 }); }
+      for (const t of STILLS) { await page.evaluate(t => window.setT(t), t); await page.screenshot({ path: path.join(DIR, 'out', `still_${v.slug}${SUF}_${t}.jpg`), type: 'jpeg', quality: 85 }); }
       continue;
     }
-    const bg = path.join(DIR, 'out', `${v.slug}_bg.mp4`);
+    const bg = path.join(DIR, 'out', `${v.slug}${SUF}_bg.mp4`);
     await buildBg(v.slug, clips, bg);
     const n = Math.round(T.total * FPS);
-    const tmp = path.join(DIR, 'out', `Du_bist_${v.slug}.tmp.mp4`);
+    const tmp = path.join(DIR, 'out', `Du_bist_${v.slug}${SUF}.tmp.mp4`);
     const p = spawn('ffmpeg', ['-y', '-v', 'error', '-i', bg, '-f', 'image2pipe', '-c:v', 'png', '-framerate', String(FPS), '-i', '-',
       '-f', 'lavfi', '-i', 'anullsrc=r=44100:cl=stereo',
       '-filter_complex', '[0:v][1:v]overlay=shortest=1,format=yuv420p[v]', '-map', '[v]', '-map', '2:a', '-frames:v', String(n), '-t', String(T.total),
