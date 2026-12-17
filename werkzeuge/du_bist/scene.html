@@ -78,7 +78,7 @@ window.setup=function(v,clips,ph,W,H){
   const twoLine=v.relief.head.length>22;
   let h='';
   // Platzhalter (nur wenn Clip fehlt)
-  for(const k of ['A','B','C']) if(!clips[k]) h+=`<div class="layer" id="ph${k}" style="background:radial-gradient(120% 80% at 30% 20%,#2a5a58 0%,#123c3d 55%,#0b2a2b 100%)"><div class="abs ph" style="left:60px;right:60px;${k==='A'?'bottom:60px':k==='B'?'bottom:24px':'top:150px'}">Platzhalter Higgsfield-Clip ${v.slug}_${k}<br><span style="font-weight:500">${ph[k]}</span></div></div>`;
+  for(const k of ['A','B','C']) if(!clips[k]) h+=`<div class="layer" id="ph${k}" style="background:radial-gradient(120% 80% at 30% 20%,#2a5a58 0%,#123c3d 55%,#0b2a2b 100%)">${ph[k]?`<div class="abs ph" style="left:60px;right:60px;${k==='A'?'bottom:60px':k==='B'?'bottom:24px':'top:150px'}">Platzhalter Higgsfield-Clip ${v.slug}_${k}<br><span style="font-weight:500">${ph[k]}</span></div>`:`<div class="circ" style="width:900px;height:900px;right:-320px;bottom:-360px;background:rgba(244,169,71,.10)"></div><div class="circ" style="width:600px;height:600px;left:-240px;top:-200px;background:rgba(255,255,255,.05)"></div>`}</div>`;
   h+=`<div class="layer" id="shTop" style="background:linear-gradient(180deg,rgba(8,30,31,.85) 0%,rgba(8,30,31,.5) 50%,rgba(8,30,31,0) 75%)"></div>
   <div class="layer" id="shAll" style="background:rgba(8,30,31,.55)"></div>
   <div class="layer" id="shBot" style="background:linear-gradient(0deg,rgba(8,30,31,.88) 0%,rgba(8,30,31,.5) 40%,rgba(8,30,31,0) 65%)"></div>
