@@ -1,4 +1,4 @@
-# Handwerk-Videos für die Website (16:9, 1280 × 720, je 13 s, unter 1 MB)
+# Handwerk- und WEG-Videos für die Website (16:9, 1280 × 720, je 13 s, etwa 1 MB)
 
 Pro Video: WebM (kleiner, Chrome/Firefox/Edge), MP4 (Safari und Fallback), Posterbild.
 Im Browser starten Videos nur automatisch, wenn sie stumm sind (muted).
