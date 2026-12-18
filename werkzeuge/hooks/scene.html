@@ -86,6 +86,7 @@ function fy(id,p,dy=40){const e=el(id);if(!e)return;e.style.opacity=clamp(p);e.s
 window.setup=function(v,W,H){
   V=v;$={};const tall=H/W>1.5,land=W>H;
   L=land?{land,cx:960,cw:870,tag:70,hookTop:290,hookCol:'left:90px;width:1500px;',kick:200,nt0:170,ntS:190,nh:160,punch:600,head:230,row0:230,rowS:200,rh:160,tline:640,note:780,col:'left:90px;width:780px;',tlineAlign:'left',end:[110,350,580,740,810],pet:[1800,1000],petR:2400,cream:[960,540]}
+   :W===H?{sq:1,cx:70,cw:940,tag:60,hookTop:230,kick:145,nt0:295,ntS:150,nh:136,rh:142,punch:900,head:110,row0:330,rowS:162,tline:860,note:940,end:[140,410,650,800,870],pet:[1000,1030],petR:1700,cream:[540,540]}
    :tall?{tall,cx:70,cw:940,tag:250,hookTop:600,kick:340,nt0:540,ntS:200,nh:172,punch:1380,head:360,row0:720,rowS:200,rh:170,tline:1370,note:1470,end:[480,820,1110,1280,1370],pet:[1000,1870],petR:2300,cream:[540,960]}
          :{tall,cx:70,cw:940,tag:70,hookTop:260,kick:150,nt0:300,ntS:170,nh:150,rh:150,punch:1010,head:140,row0:410,rowS:172,tline:960,note:1050,end:[220,540,810,970,1060],pet:[1000,1300],petR:1900,cream:[540,680]};
   const r=document.documentElement.style;r.setProperty('--W',W+'px');r.setProperty('--H',H+'px');r.setProperty('--cx',L.cx+'px');r.setProperty('--cw',L.cw+'px');r.setProperty('--nh',L.nh+'px');r.setProperty('--rh',L.rh+'px');
@@ -124,6 +125,7 @@ window.setup=function(v,W,H){
   </div>
   <div class="layer" id="flash"></div>`;
   document.getElementById('stage').innerHTML=h;
+  if(L.sq){const k=el('ki');k.style.fontSize='54px';}
   // große Zeilen ggf. verkleinern, damit sie passen
   document.querySelectorAll('.ln').forEach(e=>{let fs=parseFloat(getComputedStyle(e).fontSize);e.style.whiteSpace='normal';const max=e.classList.contains('m')?2:2;const lh=parseFloat(getComputedStyle(e).lineHeight);while(e.getBoundingClientRect().height>lh*max+4&&fs>40){fs-=4;e.style.fontSize=fs+'px';}});
   document.querySelectorAll('.r1,.r2').forEach(e=>{let fs=parseFloat(getComputedStyle(e).fontSize);while(e.scrollWidth>L.cw-170&&fs>22){fs-=2;e.style.fontSize=fs+'px';}});

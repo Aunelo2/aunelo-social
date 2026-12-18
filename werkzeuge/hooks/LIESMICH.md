@@ -3,8 +3,8 @@
 Zum Testen in Instagram-Anzeigen: gleiche Zielgruppe, gleiches Budget, nach 3 bis 5 Tagen die Variante mit der besten Wiedergabe der ersten 3 Sekunden und der günstigsten Klickrate behalten.
 Ablauf: Hook (0–3 s, Text ab dem ersten Bild) → harter Schnitt, Benachrichtigungen prasseln rein (3–6,6 s) → Aunelo übernimmt, Haken (6,6–10 s) → Schluss mit Aufruf (10–13 s).
 
-Dateien: reels/werbung/hooks/<slug>.mp4 (9:16 für Reels und Stories), <slug>_4x5.mp4 (Feed), Handwerk zusätzlich <slug>_16x9.mp4 (LinkedIn).
-Texte: hooks.js. Rendern: node render.js full [slug ...] (FORMAT=9x16, 4x5 oder 16x9), Prüfbilder: node render.js stills. Ton wird je Video mit sound.py erzeugt.
+Dateien: reels/werbung/hooks/<slug>.mp4 (9:16 für Reels und Stories), <slug>_4x5.mp4 (Feed), Handwerk zusätzlich <slug>_16x9.mp4 (LinkedIn) und <slug>_1x1.mp4 (quadratisch).
+Texte: hooks.js. Rendern: node render.js full [slug ...] (FORMAT=9x16, 4x5, 16x9 oder 1x1), Prüfbilder: node render.js stills. Ton wird je Video mit sound.py erzeugt.
 Nur nach Freigabe durch Mads posten, nicht in queue.json.
 
 ## Handwerk (du)
