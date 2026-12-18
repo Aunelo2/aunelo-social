@@ -149,13 +149,15 @@
     "date": "2026-12-18",
     "type": "reel",
     "caption": "Was ist noch offen?\n\nDer Wochenbericht zeigt Anfragen, Angebote und Rechnungen auf einen Blick. Dann ist Wochenende auch wirklich Wochenende.\n\n7 Tage kostenlos testen, ohne Zahlungsdaten. Link in der Bio.\n\n#handwerk #handwerker #handwerksbetrieb #selbstständig #büroarbeit #aunelo",
-    "status": "geplant",
+    "status": "fehler",
     "media_id": null,
     "file_instagram": "reels/instagram/10_Wochenbericht.mp4",
     "file_tiktok": "reels/tiktok/10_Wochenbericht.mp4",
     "thumb_offset_ms": 2000,
     "caption_tiktok": "Was ist noch offen?\n\nDer Wochenbericht zeigt Anfragen, Angebote und Rechnungen auf einen Blick. Dann ist Wochenende auch wirklich Wochenende.\n\n7 Tage kostenlos testen, Link im Profil.\n\n#handwerk #handwerker #selbstständig #büroarbeit #aunelo",
-    "tiktok_status": "geplant"
+    "tiktok_status": "manuell",
+    "fehler": "Instagram: In Windsor ist kein Instagram-Konto mehr ausgewählt (\"No instagram accounts are configured\"). 2 Versuche. Instagram in Windsor neu verbinden und Konto auswählen.",
+    "tiktok_fehler": "Nicht versucht: TikTok lehnte am 10.12. die Domain raw.githubusercontent.com ab. Datei-Link und Text an Mads geschickt."
   },
   {
     "date": "2026-12-19",
