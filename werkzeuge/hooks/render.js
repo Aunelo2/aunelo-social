@@ -7,7 +7,7 @@ const path = require('path');
 const videos = require('./hooks.js');
 const DIR = __dirname, FPS = 30, TOTAL = 13.0, CUT = 3.0;
 const F = process.env.FORMAT || '9x16';
-const W = 1080, H = F === '4x5' ? 1350 : 1920, SUF = F === '9x16' ? '' : '_' + F;
+const W = F === '16x9' ? 1920 : 1080, H = F === '16x9' ? 1080 : F === '4x5' ? 1350 : 1920, SUF = F === '9x16' ? '' : '_' + F;
 const mode = process.argv[2] || 'stills';
 const only = process.argv.slice(3);
 const STILLS = [0, 1.0, 2.6, 5.9, 8.6, 9.8, 12.5];

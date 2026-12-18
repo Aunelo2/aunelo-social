@@ -84,8 +84,9 @@ let V,L,$={};
 const el=id=>$[id]||($[id]=document.getElementById(id));
 function fy(id,p,dy=40){const e=el(id);if(!e)return;e.style.opacity=clamp(p);e.style.transform=`translateY(${(1-eo(p))*dy}px)`}
 window.setup=function(v,W,H){
-  V=v;$={};const tall=H/W>1.5;
-  L=tall?{tall,cx:70,cw:940,tag:250,hookTop:600,kick:340,nt0:540,ntS:200,nh:172,punch:1380,head:360,row0:720,rowS:200,rh:170,tline:1370,note:1470,end:[480,820,1110,1280,1370],pet:[1000,1870],petR:2300,cream:[540,960]}
+  V=v;$={};const tall=H/W>1.5,land=W>H;
+  L=land?{land,cx:960,cw:870,tag:70,hookTop:290,hookCol:'left:90px;width:1500px;',kick:200,nt0:170,ntS:190,nh:160,punch:600,head:230,row0:230,rowS:200,rh:160,tline:640,note:780,col:'left:90px;width:780px;',tlineAlign:'left',end:[110,350,580,740,810],pet:[1800,1000],petR:2400,cream:[960,540]}
+   :tall?{tall,cx:70,cw:940,tag:250,hookTop:600,kick:340,nt0:540,ntS:200,nh:172,punch:1380,head:360,row0:720,rowS:200,rh:170,tline:1370,note:1470,end:[480,820,1110,1280,1370],pet:[1000,1870],petR:2300,cream:[540,960]}
          :{tall,cx:70,cw:940,tag:70,hookTop:260,kick:150,nt0:300,ntS:170,nh:150,rh:150,punch:1010,head:140,row0:410,rowS:172,tline:960,note:1050,end:[220,540,810,970,1060],pet:[1000,1300],petR:1900,cream:[540,680]};
   const r=document.documentElement.style;r.setProperty('--W',W+'px');r.setProperty('--H',H+'px');r.setProperty('--cx',L.cx+'px');r.setProperty('--cw',L.cw+'px');r.setProperty('--nh',L.nh+'px');r.setProperty('--rh',L.rh+'px');
   const hlw=s=>s.replace(/<u>/g,'<u><i></i>');
@@ -96,21 +97,21 @@ window.setup=function(v,W,H){
   let h=`<div class="layer" id="shHook" style="background:linear-gradient(180deg,rgba(8,30,31,.55) 0%,rgba(8,30,31,.78) 45%,rgba(8,30,31,.55) 100%)"></div>
   <div class="layer" id="shStack" style="background:rgba(8,30,31,.62)"></div>
   <div class="abs" style="left:70px;top:${L.tag}px" id="tg"><div class="tag">${MARK(44)}<span>Aunelo ${v.tool}</span></div></div>
-  <div class="abs" style="left:70px;right:60px;top:${L.hookTop}px" id="hk">
+  <div class="abs" style="${L.hookCol||'left:70px;right:60px;'}top:${L.hookTop}px" id="hk">
     ${spH?`<div id="sp" style="margin-bottom:46px">${spH}</div>`:''}
     ${v.hook.lines.map((l,i)=>`<div class="ln ${l[0]}" id="hl${i}" style="margin-top:${i?18:0}px">${hlw(l[1])}</div>`).join('')}
   </div>
-  <div class="abs kicker" style="left:70px;right:70px;top:${L.kick}px" id="ki">${v.stack.kicker}</div>`;
+  <div class="abs kicker" style="${L.col||'left:70px;right:70px;'}top:${L.kick}px" id="ki">${v.stack.kicker}</div>`;
   v.stack.items.forEach((it,i)=>{const ic=ICON[it[0]];
     h+=`<div class="nt" id="n${i}"><div class="ic" style="background:${ic[0]}">${ic[1]}</div><div class="tt"><div class="t1">${it[1]}</div><div class="t2">${it[2]}</div></div><div class="now">jetzt</div></div>`;});
-  h+=`<div class="abs punch" style="left:70px;right:70px;top:${L.punch}px" id="pu">${v.stack.punch}</div>
+  h+=`<div class="abs punch" style="${L.col||'left:70px;right:70px;'}top:${L.punch}px" id="pu">${v.stack.punch}</div>
   <div class="layer" id="cream" style="background:var(--cream)">
     <div class="circ" style="width:620px;height:620px;right:-230px;top:-260px;background:#F7DDB3"></div>
     <div class="circ" style="width:420px;height:420px;left:-200px;bottom:-200px;background:#E4E0D6"></div>
-    <div class="abs head" style="left:70px;right:70px;top:${L.head}px" id="hd">${v.turn.head}</div>
+    <div class="abs head" style="${L.col||'left:70px;right:70px;'}top:${L.head}px" id="hd">${v.turn.head}</div>
     ${v.turn.items.map((r,i)=>`<div class="row" id="r${i}" style="top:${L.row0+i*L.rowS}px"><div class="ck"><div class="in" id="ci${i}">${CHECK(42)}</div></div><div><div class="r1">${r[0]}</div><div class="r2">${r[1]}</div></div></div>`).join('')}
-    ${v.turn.line?`<div class="abs tline" style="left:50px;right:50px;top:${L.tline}px" id="tl">${v.turn.line}</div>`:''}
-    ${v.turn.note?`<div class="abs note" style="left:50px;right:50px;top:${v.turn.line?L.note:L.tline}px" id="tn">${v.turn.note}</div>`:''}
+    ${v.turn.line?`<div class="abs tline" style="${L.col||'left:50px;right:50px;'}text-align:${L.tlineAlign||'center'};top:${L.tline}px" id="tl">${v.turn.line}</div>`:''}
+    ${v.turn.note?`<div class="abs note" style="${L.col||'left:50px;right:50px;'}text-align:${L.tlineAlign||'center'};top:${v.turn.line?L.note:L.tline}px" id="tn">${v.turn.note}</div>`:''}
   </div>
   <div class="layer" id="petrol" style="background:var(--petrol)">
     <div class="circ" style="width:760px;height:760px;right:-300px;top:-330px;background:#335040"></div>
