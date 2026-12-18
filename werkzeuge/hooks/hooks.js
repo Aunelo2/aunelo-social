@@ -47,10 +47,10 @@ module.exports = [
   },
   {
     slug: 'weg_2_welche_weg', tool: 'WEG', bg: { hook: ['hausverwalter_B', 0], stack: ['hausverwalter_A', 3] },
-    hook: { lines: [['l', '„Bei uns tropft es.“'], ['m', 'Kein Name. Keine Adresse.'], ['l', 'Welche <u>WEG</u> ist das?']] },
+    hook: { lines: [['l', '„Bei uns tropft es.“'], ['m', 'Schon wieder eine Meldung.'], ['l', 'Welche <u>WEG</u> war das nochmal?']] },
     stack: { kicker: 'Und dann beginnt die Suche:', punch: 'Für eine einzige Meldung.',
       items: [['search', 'Eigentümerliste', 'durchsuchen'], ['phone', 'Rückruf', 'Absender nicht erreichbar'], ['doc', 'Handwerkerliste', 'Wer ist zuständig? Wer hat Zeit?'], ['mail', 'Eigentümer', 'Was ist da los?']] },
-    turn: { head: 'Aunelo WEG ordnet zu:', items: [['WEG und Einheit erkannt', 'automatisch aus der Meldung'], ['Handwerker vorgeschlagen', 'aus Ihrer eigenen Liste'], ['Eigentümer-Info vorbereitet', 'Sie geben frei']], },
+    turn: { head: 'Aunelo WEG ordnet zu:', items: [['WEG und Einheit zugeordnet', 'direkt aus der Meldung'], ['Handwerker vorgeschlagen', 'aus Ihrer eigenen Liste'], ['Eigentümer-Info vorbereitet', 'Sie geben frei']], },
     end: { line1: 'Weniger suchen.', line2: 'Mehr verwalten.', ...WEG_END },
   },
   {

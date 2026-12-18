@@ -18,7 +18,7 @@ Nur nach Freigabe durch Mads posten, nicht in queue.json.
 ## WEG (Sie)
 - weg_1_montag: „Montag 08:00 · Sie öffnen das Postfach. Und es geht los.“
   Caption: Wasserfleck, Heizung, Rückfragen, Versammlung. Aunelo WEG ordnet jede Meldung der richtigen WEG und Einheit zu, schlägt Handwerker aus Ihrer eigenen Liste vor und bereitet die Eigentümer-Info vor. Angebot per E-Mail anfragen, Link in der Bio. #hausverwaltung #weg #immobilienverwaltung #verwalter #aunelo
-- weg_2_welche_weg: „,Bei uns tropft es.' Kein Name. Keine Adresse. Welche WEG ist das?“
+- weg_2_welche_weg: „,Bei uns tropft es.' Schon wieder eine Meldung. Welche WEG war das nochmal?“
   Caption: Eine Meldung, drei Listen, zwei Rückrufe. Aunelo WEG erkennt WEG und Einheit direkt aus der Meldung und schlägt den passenden Handwerker vor. Mehr auf aunelo.de/weg. #hausverwaltung #weg #wegverwaltung #immobilien #aunelo
 - weg_3_alles_gleichzeitig: „Hausgeld. Wirtschaftsplan. Jahresabrechnung. Versammlung. Und dazwischen Mängel.“
   Caption: Mängel, Hausgeld, Wirtschaftsplan, Jahresabrechnung und Versammlungen in einer Software. Für WEG-Verwaltungen. Angebot per E-Mail anfragen, Link in der Bio. #hausverwaltung #weg #jahresabrechnung #eigentümerversammlung #aunelo
