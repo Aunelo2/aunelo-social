@@ -163,13 +163,15 @@
     "date": "2026-12-19",
     "type": "reel",
     "caption": "Schickt Aunelo einfach Mails raus? Nein.\n\nDu legst fest, was nur mit deiner Freigabe rausgeht. Aunelo bereitet vor, du entscheidest.\n\n7 Tage kostenlos testen, ohne Zahlungsdaten. Link in der Bio.\n\n#handwerk #handwerker #handwerksbetrieb #selbstständig #büroarbeit #aunelo",
-    "status": "geplant",
+    "status": "fehler",
     "media_id": null,
     "file_instagram": "reels/instagram/11_Freigabe.mp4",
     "file_tiktok": "reels/tiktok/11_Freigabe.mp4",
     "thumb_offset_ms": 2000,
     "caption_tiktok": "Schickt Aunelo einfach Mails raus? Nein.\n\nDu legst fest, was nur mit deiner Freigabe rausgeht. Aunelo bereitet vor, du entscheidest.\n\n7 Tage kostenlos testen, Link im Profil.\n\n#handwerk #handwerker #selbstständig #büroarbeit #aunelo",
-    "tiktok_status": "geplant"
+    "tiktok_status": "manuell",
+    "fehler": "Instagram: In Windsor ist kein Instagram-Konto ausgewählt (\"No instagram accounts are configured\", Konto inaktiv: password_changed). 2 Versuche. Instagram in Windsor neu verbinden und Konto auswählen.",
+    "tiktok_fehler": "Nicht versucht: TikTok lehnte am 10.12. die Domain raw.githubusercontent.com ab. Datei-Link und Text an Mads geschickt."
   },
   {
     "date": "2026-12-20",
