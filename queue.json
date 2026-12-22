@@ -206,12 +206,14 @@
     "type": "reel",
     "caption": "Mängelanzeige rein, Auftrag raus.\n\nAunelo WEG ordnet jede Meldung der richtigen WEG und Einheit zu, schlägt den passenden Handwerker aus Ihrer Liste vor und informiert den Eigentümer gleich mit. Dazu Hausgeld mit Soll und Ist, Wirtschaftsplan, Jahresabrechnung und Versammlungen.\n\nFür WEG-Verwaltungen. Ab 199 € netto im Monat. Mehr auf aunelo.de\n\n#hausverwaltung #wegverwaltung #immobilienverwaltung #weg #verwalter #aunelo",
     "caption_tiktok": "Mängelanzeige rein, Auftrag raus: Aunelo WEG ordnet zu, schlägt den Handwerker vor und informiert den Eigentümer. Mehr auf aunelo.de\n\n#hausverwaltung #wegverwaltung #verwalter #immobilien #aunelo",
-    "status": "geplant",
+    "status": "fehler",
     "media_id": null,
     "file_instagram": "reels/werbung/aunelo_weg.mp4",
     "file_tiktok": "reels/werbung/aunelo_weg.mp4",
     "thumb_offset_ms": 1500,
-    "tiktok_status": "geplant"
+    "tiktok_status": "manuell",
+    "fehler": "Instagram: Konto aunelo.de ist in Windsor inaktiv (Grund: password_changed). Nicht gepostet. Instagram in Windsor neu verbinden. Hinweis: Caption nennt \"Ab 199 € netto\", laut Preisliste beginnt WEG bei 400 € (Kompakt) - bitte prüfen.",
+    "tiktok_fehler": "Nicht versucht: TikTok lehnte am 10.12. die Domain raw.githubusercontent.com ab. Datei-Link und Text an Mads geschickt."
   },
   {
     "date": "2026-12-23",
