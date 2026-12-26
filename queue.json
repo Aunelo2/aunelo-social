@@ -268,12 +268,14 @@
     "type": "reel",
     "caption": "Das Telefon klingelt, und du hast gerade die Schere in der Hand.\n\nMit Aunelo Termine buchen deine Kunden selbst. Du legst Leistungen mit Dauer und Preis an und stellst deine Öffnungszeiten ein. Kunden sehen über deinen Link nur die Zeiten, die wirklich frei sind, und buchen rund um die Uhr. Ohne App und ohne Konto. Absagen gehen online mit deiner Frist, und die Erinnerung kopierst du mit einem Klick.\n\nFür Salons, Praxen, Studios und Coaches. Mehr auf aunelo.de\n\n#friseur #barber #kosmetikstudio #nagelstudio #physiotherapie #selbstständig #terminbuchung #aunelo",
     "caption_tiktok": "Kunden buchen selbst, auch nachts um elf. Aunelo Termine für Salons, Praxen, Studios und Coaches. Mehr auf aunelo.de\n\n#friseur #barber #kosmetik #selbstständig #terminbuchung #aunelo",
-    "status": "geplant",
+    "status": "fehler",
     "file_instagram": "reels/werbung/aunelo_termine.mp4",
     "file_tiktok": "reels/werbung/aunelo_termine.mp4",
     "thumb_offset_ms": 1500,
-    "tiktok_status": "geplant",
-    "media_id": null
+    "tiktok_status": "manuell",
+    "media_id": null,
+    "fehler": "Instagram: Konto aunelo.de ist in Windsor weiterhin inaktiv (\"No instagram accounts are configured\"). 2 Versuche am 26.12. Instagram in Windsor neu verbinden.",
+    "tiktok_fehler": "Nicht versucht: TikTok lehnte am 10.12. die Domain raw.githubusercontent.com ab. Datei-Link und Text an Mads geschickt."
   },
   {
     "date": "2026-12-27",
